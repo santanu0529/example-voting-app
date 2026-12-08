@@ -147,4 +147,4 @@ This check validates only whether the Vote application starts and serves its roo
 ## Tested Commit and Tool Versions
 - Final tested commit: ad92cc264a155f42e1cf6246344690cfaf5aa40c
 - GitHub Actions runner: ubuntu-24.04
-- Docker version: [ADD VERSION FROM WORKFLOW LOG]
+- Docker version: Docker version 28.0.4, build b8034c0
