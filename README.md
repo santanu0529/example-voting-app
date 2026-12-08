@@ -63,3 +63,55 @@ The voting application only accepts one vote per client browser. It does not reg
 This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
+
+## Docker Image Validation — Vote Application
+
+### What this check verifies
+
+This GitHub Actions workflow validates the Docker image of the vote application.
+
+It performs the following steps:
+
+1. Checks out the pull request code.
+2. Builds the Docker image using `vote/Dockerfile`.
+3. Starts a container from the built image.
+4. Maps host port 8080 to container port 80.
+5. Sends an HTTP request to the application.
+6. Requires an HTTP 200 response for success.
+7. Removes the test container after execution.
+
+### How to run the check
+
+The workflow runs automatically when a pull request is opened, synchronized, or reopened.
+
+To run it again:
+
+1. Open the repository's Actions tab.
+2. Select Vote Docker Image Validation.
+3. Open the workflow run.
+4. Select Re-run all jobs.
+
+### Test result
+
+- Docker image build: Passed
+- Container startup: Passed
+- HTTP smoke test: Passed
+- Expected HTTP status: 200
+- GitHub Actions workflow: Successful
+
+### Limitation
+
+This check validates only the vote application container. It does not test the complete voting application stack, including Redis, the worker, and the result application.
+
+### Environment
+
+- GitHub Actions runner: ubuntu-24.04
+- Dockerfile: vote/Dockerfile
+- Docker build context: ./vote
+- Container port: 80
+- Host port: 8080
+- Workflow trigger: pull_request
+
+### Reproducibility
+
+The workflow uses the Dockerfile already present in the repository. No external infrastructure, deployment, image publishing, or secrets are required.
