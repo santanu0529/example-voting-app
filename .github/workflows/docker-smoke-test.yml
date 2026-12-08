@@ -14,6 +14,9 @@ jobs:
       - name: Checkout pull request code
         uses: actions/checkout@v4
 
+      - name: Display Docker version
+      - run: docker --version
+
       - name: Build vote Docker image
         run: docker build -t vote-app:test ./vote
 
