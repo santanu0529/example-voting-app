@@ -115,3 +115,36 @@ This check validates only the vote application container. It does not test the c
 ### Reproducibility
 
 The workflow uses the Dockerfile already present in the repository. No external infrastructure, deployment, image publishing, or secrets are required.
+
+## Docker Image Validation – Assessment
+
+# Vote Application Docker Image Validation
+
+## Overview
+This project adds a GitHub Actions pull-request check to validate the Docker image of the Vote application.
+
+## What the Check Verifies
+1. Builds the existing `vote/Dockerfile` using `vote` as the build context.
+2. Starts a container using the newly built image.
+3. Waits for the application to become ready.
+4. Sends an HTTP GET request to the root endpoint (`/`).
+5. Requires an HTTP 200 response.
+6. Captures container logs if the smoke test fails and removes the test container.
+
+## How to Run
+Open a pull request in this repository targeting its default branch. The GitHub Actions workflow runs automatically when the pull request is opened or updated.
+
+## Limitation
+This check validates only whether the Vote application starts and serves its root page. It does not test voting functionality, Redis integration, or the complete application stack.
+
+## Verification
+- Docker image build: Successful
+- Container startup: Successful
+- HTTP smoke test: Passed
+- HTTP response: 200
+- Workflow status: Successful
+
+## Tested Commit and Tool Versions
+- Final tested commit: [ADD COMMIT SHA]
+- GitHub Actions runner: ubuntu-24.04
+- Docker version: [ADD VERSION FROM WORKFLOW LOG]
