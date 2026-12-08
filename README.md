@@ -145,6 +145,6 @@ This check validates only whether the Vote application starts and serves its roo
 - Workflow status: Successful
 
 ## Tested Commit and Tool Versions
-- Final tested commit: [ADD COMMIT SHA]
+- Final tested commit: ad92cc264a155f42e1cf6246344690cfaf5aa40c
 - GitHub Actions runner: ubuntu-24.04
 - Docker version: [ADD VERSION FROM WORKFLOW LOG]
