@@ -1,0 +1,63 @@
+name: Vote Docker Image Validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke-test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout pull request code
+        uses: actions/checkout@v4
+
+      - name: Display Docker version
+        run: docker --version
+
+      - name: Build vote Docker image
+        run: docker build -t vote-app:test ./vote
+
+      - name: Run container and test HTTP response
+        run: |
+          set -e
+
+          CONTAINER_NAME=vote-smoke-test
+
+          cleanup() {
+            result=$?
+
+            if [ "$result" -ne 0 ]; then
+              echo "Container logs:"
+              docker logs "$CONTAINER_NAME" || true
+            fi
+
+            docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+            exit "$result"
+          }
+
+          trap cleanup EXIT
+
+          docker run -d \
+            --name "$CONTAINER_NAME" \
+            -p 8080:80 \
+            vote-app:test
+
+          for attempt in $(seq 1 30); do
+            HTTP_CODE=$(curl -sS -o /dev/null \
+              -w "%{http_code}" \
+              http://127.0.0.1:8080/ || true)
+
+            if [ "$HTTP_CODE" = "200" ]; then
+              echo "SUCCESS: Application returned HTTP 200"
+              exit 0
+            fi
+
+            echo "Attempt $attempt: HTTP $HTTP_CODE. Retrying..."
+            sleep 2
+          done
+
+          echo "FAILURE: Application did not return HTTP 200."
+          exit 1
