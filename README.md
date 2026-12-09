@@ -302,7 +302,7 @@ The purpose of this assessment is to verify Docker image buildability and basic 
 ### Tested Commit
 
 ```text
-ad92cc264a155f42e1cf6246344690cfaf5aa40c
+c8ce6a3b73392d3dee8f6235eb3f0454471246b0
 ```
 
 ---
